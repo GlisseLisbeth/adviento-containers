@@ -67,3 +67,5 @@ Este reto es y seguirá siendo gratuito. Si te gusta el proyecto, puedes [invita
 ---
 
 Hecho con cariño por Julissa (aka [@codeanding](https://codeanding.com)).
+
+    docker run --rm -p 3000:3000 TU_USUARIO/mi-app:v1

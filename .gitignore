@@ -4,3 +4,4 @@ nginx/
 *.tar
 sbom.json
 cosign.key
+app/cosign-linux-amd64

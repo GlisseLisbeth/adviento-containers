@@ -1,0 +1,35 @@
+# ==========================================
+# ETAPA 1: COMPILAR
+# ==========================================
+FROM golang:1.27 AS build
+
+WORKDIR /src
+
+# Copiar dependencias
+COPY go.mod go.sum ./
+
+# Descargar dependencias
+RUN go mod download
+
+# Copiar código fuente
+COPY . .
+
+# Compilar binario estático optimizado
+RUN CGO_ENABLED=0 GOOS=linux go build \
+    -ldflags="-s -w" \
+    -trimpath \
+    -o /app .
+
+# ==========================================
+# ETAPA 2: EJECUTAR
+# ==========================================
+FROM scratch
+
+# Copiar únicamente el binario
+COPY --from=build /app /app
+
+# Puerto de la aplicación
+EXPOSE 8080
+
+# Ejecutar aplicación
+ENTRYPOINT ["/app"]
